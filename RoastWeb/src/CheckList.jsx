@@ -6,20 +6,38 @@ export default function CheckList({ checks }) {
   const shown = onlyFixes ? failed : checks;
 
   return (
-    <>
-      <h2>{failed.length} of {checks.length} checks need fixing</h2>
-      <label>
-        <input type="checkbox" style={{ width: "auto", marginRight: 8 }}
-          checked={onlyFixes} onChange={(e) => setOnlyFixes(e.target.checked)} />
-        Show only problems
-      </label>
-      <ul>
-        {shown.map((c) => (
-          <li key={c.name} className={c.pass ? "pass" : "fail"}>
-            <strong>{c.name}:</strong> {c.evidence}
-          </li>
-        ))}
-      </ul>
-    </>
+    <div className="checks-wrap">
+      <div className="checks-head">
+        <h2>
+          {failed.length} of {checks.length} checks need fixing
+        </h2>
+        <label className="checks-toggle">
+          <input
+            type="checkbox"
+            checked={onlyFixes}
+            onChange={(e) => setOnlyFixes(e.target.checked)}
+          />
+          <span>Show only problems</span>
+        </label>
+      </div>
+
+      {shown.length === 0 ? (
+        <p className="checks-empty">All checks passed on this page.</p>
+      ) : (
+        <ul className="checks">
+          {shown.map((c) => (
+            <li key={c.name} className={c.pass ? "ok" : "bad"}>
+              <span className="check-dot" aria-hidden="true">
+                {c.pass ? "✓" : "!"}
+              </span>
+              <div>
+                <strong>{c.name}</strong>
+                <p>{c.evidence}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
