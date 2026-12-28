@@ -1,0 +1,41 @@
+@media screen {
+  :root { --bg: #04161b; --text: #effcf8; --soft: #a9cbc6; --violet: #2bb8d9; --teal: #c6f64f; --coral: #ff6f91;
+    --glass: linear-gradient(155deg, rgba(120,240,220,.12), rgba(120,240,220,.025)); --edge: rgba(160,240,225,.18); }
+  body { font-family: "Manrope", system-ui, sans-serif; }
+  h1, h2, h3, .logo, .dial span, .float b, .ribbon span { font-family: "Unbounded", system-ui, sans-serif; }
+  h1 { font-size: clamp(2.3rem, 5.4vw, 4.3rem); line-height: 1.12; background: linear-gradient(100deg, #fff, var(--teal), #5ee7ff, #fff); background-size: 300%; -webkit-background-clip: text; background-clip: text; animation: shine 9s linear infinite; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  h3 { font-size: 1rem; }
+
+  body::before { background: radial-gradient(circle at 80% 18%, #0b6e78 0, transparent 34%), radial-gradient(circle at 12% 62%, #16456e 0, transparent 32%), radial-gradient(circle at 70% 90%, #365c12 0, transparent 28%); }
+  body::after { background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 20%), rgba(198,246,79,.11), transparent 70%), radial-gradient(rgba(180,255,240,.14) 1px, transparent 1.5px) 0 0 / 30px 30px; mask-image: none; }
+
+  .stage::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; pointer-events: none; background: repeating-radial-gradient(circle, transparent 0 46px, rgba(94,231,255,.16) 47px 48px); mask-image: radial-gradient(circle, #000 30%, transparent 70%); animation: sonar 6s ease-in-out infinite alternate; }
+  .stage .xray, .xray::after { background: #072229; }
+  .xray::before { background: conic-gradient(from var(--spin), var(--teal), #5ee7ff, transparent 50%, var(--coral), var(--teal)); }
+
+  button { position: relative; overflow: hidden; color: #07201c; background: linear-gradient(100deg, var(--teal), #5ee7ff); box-shadow: 0 8px 28px rgba(198,246,79,.25); }
+  button:hover:not(:disabled) { box-shadow: 0 14px 36px rgba(198,246,79,.45); }
+  button:not(.line)::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg); background: rgba(255,255,255,.55); transition: left .5s; }
+  button:not(.line):hover::after { left: 130%; }
+  button.ghost { background: transparent; color: var(--text); }
+
+  nav a { position: relative; }
+  nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 2px; background: var(--teal); transition: right .3s; }
+  nav a:hover::after { right: 0; }
+
+  article, .steps li, .grid section, details { position: relative; overflow: hidden; }
+  article::after, .steps li::after, .grid section::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--teal), transparent); transform: scaleX(0); transition: transform .5s; }
+  article:hover::after, .steps li:hover::after, .grid section:hover::after { transform: scaleX(1); }
+
+  .dial { background: radial-gradient(closest-side, #072229 76%, transparent 78%), conic-gradient(var(--tone) calc(var(--fill) * 20%), #164049 0); box-shadow: 0 0 60px rgba(94,231,255,.25); }
+  .bar { background: #164049; }
+  .cta { background: linear-gradient(120deg, #0b6e78, #16456e, #365c12); background-size: 200%; animation: shine 10s linear infinite; }
+
+  @supports (animation-timeline: view()) {
+    h2, .bento article, .steps li, details, .cta { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes shine { to { background-position: 300%; } }
+@keyframes sonar { from { transform: scale(.9); opacity: .5; } to { transform: scale(1.08); opacity: 1; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(50px) scale(.96); } }
